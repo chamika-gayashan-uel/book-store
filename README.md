@@ -1,26 +1,53 @@
-# Book Store MERN stack project
+# 📚 Book Store MERN Stack Project
 
-## Lessons
+This project is a full-stack **Book Store application** developed using the **MERN stack** with integrated **blockchain functionality**.  
+The system is structured into three main modules: **frontend**, **backend**, and **smart contracts**, each maintained in a separate directory.
 
-- [x] Lesson 01: Create Node.js project from scratch
-- [x] Lesson 02: Create our first Http Route
-- [x] Lesson 03: Add MongoDB and mongoose to node js
-- [x] Lesson 04: Create Book model with mongoose
-- [x] Lesson 05: Save a new Book with mongoose
-- [x] Lesson 06: Get All Books with mongoose
-- [x] Lesson 07: Get One Book by id with mongoose
-- [x] Lesson 08: Update a Book with mongoose
-- [x] Lesson 09: Delete a book with mongoose
-- [x] Lesson 10: Refactor Node js with express router
-- [x] Lesson 11: CORS policy in Node js and Express js
-- [x] Lesson 12: Create React project, Vite, Tailwind CSS
-- [x] Lesson 13: SPA and Add react router dom
-- [x] Lesson 14: Show Books List in React
-- [x] Lesson 15: Show Book Details in React
-- [x] Lesson 16: Create Book in React
-- [x] Lesson 17: Edit Book in React
-- [x] Lesson 18: Delete Book in React
-- [x] Lesson 19: Show Books List as Card
-- [x] Lesson 20: Make Book Card a single component
-- [x] Lesson 21: Add Book Modal
-- [x] Lesson 22: Improve User Experience (UX) with beautiful alert
+---
+
+## 📁 Project Structure
+
+book-store-mern/
+│
+├── frontend/ # React.js application (Vite)
+├── backend/ # Express.js server application
+└── smart-contract/ # Blockchain smart contracts (Hardhat + Thirdweb)
+
+---
+
+## 🛠 Technology Stack
+
+- **Frontend:** React.js (Vite)
+- **Backend:** Node.js with Express.js
+- **Database:** MongoDB
+- **Blockchain:** Ethereum
+- **Smart Contracts:** Hardhat (initialized using Thirdweb)
+- **Styling:** Tailwind CSS
+
+---
+
+## 📦 Prerequisites
+
+Before running the project, ensure the following are installed:
+
+- Node.js (v18 or later)
+- npm (Node Package Manager)
+- MongoDB (local or cloud)
+- Web3 wallet (e.g., MetaMask)
+
+---
+
+## ⚙️ Installation & Setup
+
+All required libraries must be installed using **npm install** inside each module directory.
+
+---
+
+### 🔹 Backend Setup (Express.js)
+
+The backend is an **Express.js application** responsible for API handling, authentication, database operations, and blockchain interaction.
+
+```bash
+cd backend
+npm install
+npm run dev
