@@ -51,3 +51,25 @@ The backend is an **Express.js application** responsible for API handling, authe
 cd backend
 npm install
 npm run dev
+
+
+---
+### 🔹 Frontend Setup (React.js)
+
+The frontend is a React.js Single Page Application, initialized using Vite, and handles user interaction and UI rendering.
+
+```bash
+cd frontend
+npm install
+npm run dev
+
+---
+### 🔹 Smart Contract Setup (Hardhat + Thirdweb)
+
+The smart contract module is a Hardhat-based blockchain application, initialized using Thirdweb, and manages blockchain transactions and royalty logic.
+
+```bash
+cd smart-contract
+npm install
+npx hardhat compile
+npx hardhat run scripts/deploy.js
