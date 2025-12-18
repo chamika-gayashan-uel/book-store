@@ -178,51 +178,83 @@ export default function CreateBookPage() {
 
     // Prepare and send the contract call for minting
     const handleMint = async (_id) => {
-        // persist the current submit status
+        // Persist current submit status for rollback handling
         submitStatusRef.current = submitStatus;
-        try {
-            // Convert price to ETH (guard against missing exchange rate)
-            const priceFloat = parseFloat(bookData.price || 0);
-            const ethRate = (state.ethereum && parseFloat(state.ethereum)) ? parseFloat(state.ethereum) : 1; // avoid division by zero
-            const etherValueString = (priceFloat / ethRate); // decimal string
-            const truncatedEtherValueString = formatEtherValue(etherValueString);
-            const weiPrice = ethers.parseEther(truncatedEtherValueString) // throws if invalid
 
-            // prepare contract call with thirdweb helper
+        try {
+            // Convert book price to ETH (fallback to avoid division by zero)
+            const priceFloat = parseFloat(bookData.price || 0);
+            const ethRate =
+                (state.ethereum && parseFloat(state.ethereum))
+                    ? parseFloat(state.ethereum)
+                    : 1;
+
+            // Calculate ETH value and format it
+            const etherValueString = (priceFloat / ethRate);
+            const truncatedEtherValueString = formatEtherValue(etherValueString);
+
+            // Convert ETH value to Wei
+            const weiPrice = ethers.parseEther(truncatedEtherValueString);
+
+            // Prepare smart contract mint call
             const transaction = prepareContractCall({
                 contract,
                 method: "function mintBook(string _title, uint256 _price, uint256 _royalty, string _bookId)",
                 params: [bookData.title, weiPrice, 10, _id],
             });
 
-            // send transaction via hook
+            // Send transaction to blockchain
             sendTransaction(transaction);
         } catch (err) {
+            // Log minting error
             console.error('handleMint error', err);
-            // try to rollback DB creation if mint fails immediately
-            if (submitStatusRef.current === SUBMIT_STATUS.CREATE && newBookIdRef.current) {
+
+            // Roll back database entry if minting fails after book creation
+            if (
+                submitStatusRef.current === SUBMIT_STATUS.CREATE &&
+                newBookIdRef.current
+            ) {
                 try {
                     await deleteBook({ id: newBookIdRef.current });
                 } catch (delErr) {
-                    console.error('Failed to rollback created book after mint error', delErr);
+                    console.error(
+                        'Failed to rollback created book after mint error',
+                        delErr
+                    );
                 }
             }
-            dispatch(setNotification({ message: "Transaction Failed: " + (err.message || ''), variant: "error" }));
+
+            // Show transaction failure notification
+            dispatch(
+                setNotification({
+                    message: "Transaction Failed: " + (err.message || ''),
+                    variant: "error"
+                })
+            );
         }
     };
 
-    const handleMintUpdate = async () => {
-        // persist the current submit status
-        submitStatusRef.current = submitStatus;
-        try {
-            // Convert price to ETH (guard against missing exchange rate)
-            const priceFloat = parseFloat(bookData.price || 0);
-            const ethRate = (state.ethereum && parseFloat(state.ethereum)) ? parseFloat(state.ethereum) : 1; // avoid division by zero
-            const etherValueString = (priceFloat / ethRate); // decimal string
-            const truncatedEtherValueString = formatEtherValue(etherValueString);
-            const weiPrice = ethers.parseEther(truncatedEtherValueString); // throws if invalid
 
-            // prepare contract call with thirdweb helper
+    const handleMintUpdate = async () => {
+        // Persist current submit status for rollback handling
+        submitStatusRef.current = submitStatus;
+
+        try {
+            // Convert book price to ETH (fallback to avoid division by zero)
+            const priceFloat = parseFloat(bookData.price || 0);
+            const ethRate =
+                (state.ethereum && parseFloat(state.ethereum))
+                    ? parseFloat(state.ethereum)
+                    : 1;
+
+            // Calculate ETH value and format it
+            const etherValueString = (priceFloat / ethRate);
+            const truncatedEtherValueString = formatEtherValue(etherValueString);
+
+            // Convert ETH value to Wei
+            const weiPrice = ethers.parseEther(truncatedEtherValueString);
+
+            // Prepare smart contract update call
             const transaction = prepareContractCall({
                 contract,
                 method:
@@ -230,21 +262,37 @@ export default function CreateBookPage() {
                 params: [bookData.id, bookData.title, weiPrice],
             });
 
-            // send transaction via hook
+            // Send transaction to blockchain
             sendTransaction(transaction);
         } catch (err) {
+            // Log mint update error
             console.error('handleMint error', err);
-            // try to rollback DB creation if mint fails immediately
-            if (submitStatusRef.current === SUBMIT_STATUS.CREATE && newBookIdRef.current) {
+
+            // Roll back database update if minting fails
+            if (
+                submitStatusRef.current === SUBMIT_STATUS.CREATE &&
+                newBookIdRef.current
+            ) {
                 try {
                     await updateBook(bookPreviousDataRef.current);
                 } catch (delErr) {
-                    console.error('Failed to rollback created book after mint error', delErr);
+                    console.error(
+                        'Failed to rollback created book after mint error',
+                        delErr
+                    );
                 }
             }
-            dispatch(setNotification({ message: "Transaction Failed: " + (err.message || ''), variant: "error" }));
+
+            // Show transaction failure notification
+            dispatch(
+                setNotification({
+                    message: "Transaction Failed: " + (err.message || ''),
+                    variant: "error"
+                })
+            );
         }
-    }
+    };
+
 
     return (
         <div className="min-h-screen bg-teal-50">

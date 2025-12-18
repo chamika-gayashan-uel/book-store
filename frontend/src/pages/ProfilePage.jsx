@@ -63,7 +63,9 @@ export default function ProfilePage() {
     };
 
     const handleLogOut = () => {
-        disconnect(wallet);
+        if (activeAccount) {
+            disconnect(wallet);
+        }
         logout();
     };
 
